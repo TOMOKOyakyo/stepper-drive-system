@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四轴步进驱动环境 · 采购清单</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1c1f24; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#1f6feb; --ok:#0f9d58; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 18px 80px;}
+  h1{font-size:24px;margin:0 0 6px;}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+  .bar{position:sticky;top:0;z-index:9;background:rgba(246,247,249,.92);
+       backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+       margin:0 -18px 18px;padding:12px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .bar b{font-variant-numeric:tabular-nums}
+  .track{flex:1;min-width:160px;height:8px;background:#e9ecf1;border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#34a853,#0f9d58);transition:width .25s}
+  h2{font-size:15px;margin:26px 0 10px;color:var(--muted);font-weight:600;letter-spacing:.03em}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:10px;
+        padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;}
+  .item.done{opacity:.55}
+  .item.done .name{text-decoration:line-through}
+  input[type=checkbox]{width:18px;height:18px;margin-top:3px;accent-color:var(--ok);cursor:pointer;flex:none}
+  .body{flex:1;min-width:0}
+  .name{font-weight:600}
+  .meta{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .price{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:#111}
+  .go{display:inline-block;margin-top:7px;font-size:13px;color:var(--accent);
+      text-decoration:none;border:1px solid #cfe0ff;background:#f2f7ff;
+      border-radius:7px;padding:4px 10px}
+  .go:hover{background:#e6f0ff}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;
+       background:#eef2f7;color:#475569;margin-left:6px;vertical-align:1px}
+  .tag.need{background:#fee2e2;color:#b91c1c}
+  .tag.alt{background:#fef3c7;color:#92400e}
+  .warn{background:#fffaf0;border:1px solid #fde4b3;border-radius:10px;padding:12px 16px;margin-top:14px}
+  .warn li{margin:6px 0}
+  .owned{opacity:.75}
+  footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+  @media print{.bar{position:static}.go{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>四轴步进驱动环境 · 采购清单</h1>
+  <div class="sub">勾选后自动保存（本机浏览器）· 点按钮直接打开淘宝搜索结果 · 价格区间为参考价</div>
+
+  <div class="bar">
+    <span>已完成 <b id="cnt">0</b> / <b id="tot">10</b></span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span>预算 <b id="cost">¥0</b></span>
+  </div>
+
+  <h2>一、已购（无需再买）</h2>
+
+  <div class="item owned">
+    <input type="checkbox" checked disabled>
+    <div class="body">
+      <div class="name">电动旋转转盘 / 分度盘（57 步进 + 原点开关）</div>
+      <div class="meta">脉冲控制 · 24 V · 需配 DM542（已有）</div>
+      <a class="go" target="_blank" rel="noopener" href="https://item.taobao.com/item.htm?id=1018479737125">打开商品页 →</a>
+    </div>
+  </div>
+
+  <div class="item owned">
+    <input type="checkbox" checked disabled>
+    <div class="body">
+      <div class="name">苏恒 GX28 单线轨丝杆滑台（行程 50 mm）</div>
+      <div class="meta">自带 42 步进电机 · 导程待确认（T601=1 mm / T602=2 mm）</div>
+      <a class="go" target="_blank" rel="noopener" href="https://item.taobao.com/item.htm?id=713245911742">打开商品页 →</a>
+    </div>
+  </div>
+
+  <h2>二、待买（10 项 · 两套小驱动二选一 · 约 ¥90~145）</h2>
+
+  <div class="item" data-lo="25" data-hi="40">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">TB6600 步进驱动器<span class="tag need">必买</span></div>
+      <div class="meta">9~42 V / 4 A · 铝壳带散热片 · 端子要有 PUL± DIR± ENA± · 数量 1</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=TB6600%20%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E5%99%A8&sort=sale-desc">搜 TB6600 →</a>
+    </div>
+    <div class="price">¥25~40</div>
+  </div>
+
+  <div class="item" data-lo="12" data-hi="20">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">DRV8825 驱动模块<span class="tag alt">二选一</span></div>
+      <div class="meta">2830 是 4 线双极时买这个 · 8~45 V / 1.5 A · 要有 Vref 电位器 · 数量 2</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=DRV8825%20%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E6%A8%A1%E5%9D%97&sort=sale-desc">搜 DRV8825 →</a>
+    </div>
+    <div class="price">¥12~20</div>
+  </div>
+
+  <div class="item" data-lo="6" data-hi="10">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">ULN2003 驱动板<span class="tag alt">二选一</span></div>
+      <div class="meta">2830 是 5 线（28BYJ-48）时买这个 · 要带 5 芯电机座 · 数量 2</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=ULN2003%20%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E6%9D%BF&sort=sale-desc">搜 ULN2003 →</a>
+    </div>
+    <div class="price">¥6~10</div>
+  </div>
+
+  <div class="item" data-lo="5" data-hi="8">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">LM2596 可调降压模块<span class="tag need">必买</span></div>
+      <div class="meta">24 V → 5 V / ≥2 A · 带电位器 · 先空载调到 5.0 V 再接 UNO</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=LM2596%20%E5%8F%AF%E8%B0%83%E9%99%8D%E5%8E%8B%E6%A8%A1%E5%9D%97&sort=sale-desc">搜 LM2596 →</a>
+    </div>
+    <div class="price">¥5~8</div>
+  </div>
+
+  <div class="item" data-lo="10" data-hi="15">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">急停按钮（常闭 NC）<span class="tag need">必买</span></div>
+      <div class="meta">Φ22 · 自锁旋钮复位 · 10 A · 必须 1 常闭，别买常开</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=%E6%80%A5%E5%81%9C%E6%8C%89%E9%92%AE%20%E5%B8%B8%E9%97%AD%2022mm&sort=sale-desc">搜急停按钮 →</a>
+    </div>
+    <div class="price">¥10~15</div>
+  </div>
+
+  <div class="item" data-lo="5" data-hi="6">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">保险丝座 + 5 A 慢熔保险管</div>
+      <div class="meta">5×20 带线式 · 配 5 A 慢熔（快熔一上电就断）</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=%E4%BF%9D%E9%99%A9%E4%B8%9D%E5%BA%A7%205x20%20%E5%B8%A6%E7%BA%BF%20%E4%BF%9D%E9%99%A9%E7%AE%A1&sort=sale-desc">搜保险座 →</a>
+    </div>
+    <div class="price">¥5~6</div>
+  </div>
+
+  <div class="item" data-lo="4" data-hi="6">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">电解电容 1000 µF / 50 V</div>
+      <div class="meta">耐压必须 50 V（25 V 会被回馈电压打穿）· 105 ℃ · 数量 2</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=1000uF%2050V%20%E7%94%B5%E8%A7%A3%E7%94%B5%E5%AE%B9&sort=sale-desc">搜电容 →</a>
+    </div>
+    <div class="price">¥4~6</div>
+  </div>
+
+  <div class="item" data-lo="4" data-hi="8">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">撞停挡块材料（M4 顶丝 + 聚氨酯垫）</div>
+      <div class="meta">已定撞停归零，不买霍尔/限位 · 挡块要刚性 + 可调 + 1 mm 缓冲垫 · 2 套</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=M4%20%E9%A1%B6%E4%B8%9D%20%E5%86%85%E5%85%AD%E8%A7%92&sort=sale-desc">搜顶丝 →</a>
+    </div>
+    <div class="price">¥4~8</div>
+  </div>
+
+  <div class="item" data-lo="8" data-hi="12">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">PC817 四路光耦隔离板</div>
+      <div class="meta">24 V 输入 → 5 V 输出 · 转台原点开关经它接 A4（PNP 直连会烧口）</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=PC817%204%E8%B7%AF%20%E5%85%89%E8%80%A6%E9%9A%94%E7%A6%BB%E6%9D%BF%2024V%E8%BD%AC5V&sort=sale-desc">搜光耦板 →</a>
+    </div>
+    <div class="price">¥8~12</div>
+  </div>
+
+  <div class="item" data-lo="12" data-hi="18">
+    <input type="checkbox">
+    <div class="body">
+      <div class="name">接线端子排 + 冷压端子 + 线号管</div>
+      <div class="meta">栅栏式 4 位 ×2 · 管型端子 0.5/0.75 mm² · 套装</div>
+      <a class="go" target="_blank" rel="noopener" href="https://s.taobao.com/search?q=%E6%8E%A5%E7%BA%BF%E7%AB%AF%E5%AD%90%E6%8E%92%20%E5%86%B7%E5%8E%8B%E7%AB%AF%E5%AD%90%20%E5%A5%97%E8%A3%85&sort=sale-desc">搜端子 →</a>
+    </div>
+    <div class="price">¥12~18</div>
+  </div>
+
+  <div class="warn">
+    <b>三个最容易买错的</b>
+    <ul>
+      <li><b>用 DM542 带 2830</b>：DM542 电流档最低 1.0 A，2830 通常 0.3~0.6 A —— 光耦接口一样，但功率级不匹配，几分钟就烫到退磁。</li>
+      <li><b>用 A4988 带 42 电机</b>（1.7 A）：模块 1 A 上限，跑一会儿过热保护 → 42 电机必须用 TB6600。</li>
+      <li><b>电解电容买 25 V</b>：急停回馈电压会抬高母线，直接鼓包 → 认准 50 V。</li>
+    </ul>
+  </div>
+
+  <footer>
+    数据存在本机浏览器（localStorage），换设备/清缓存会丢。<br>
+    到货后把驱动器与电机的铭牌丝印拍照，按 docs/02 核拨码与 Vref。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = 'dsh-bom-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.item:not(.owned) input[type=checkbox]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
+
+  function money(lo, hi){
+    return (lo === hi) ? '¥' + lo : '¥' + lo + '~' + hi;
+  }
+
+  function refresh(){
+    var done = 0, lo = 0, hi = 0;
+    boxes.forEach(function(b, i){
+      var row = b.closest('.item');
+      var a = +row.dataset.lo, z = +row.dataset.hi;
+      if (b.checked){ done++; row.classList.add('done'); }
+      else { row.classList.remove('done'); lo += a; hi += z; }
+    });
+    document.getElementById('cnt').textContent = done;
+    document.getElementById('tot').textContent = boxes.length;
+    document.getElementById('fill').style.width = (done / boxes.length * 100) + '%';
+    document.getElementById('cost').textContent = money(lo, hi);
+    var state = {};
+    boxes.forEach(function(b, i){ state[i] = b.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  boxes.forEach(function(b, i){
+    if (saved[i]) b.checked = true;
+    b.addEventListener('change', refresh);
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
+
+
+

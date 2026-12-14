@@ -1,0 +1,11 @@
+# 依赖 / 本地工具链（不入库）
+tools/arduino-cli/
+__pycache__/
+*.pyc
+
+# 临时文件
+*.tmp
+*.tmp.pdf
+~$*
+.DS_Store
+Thumbs.db
