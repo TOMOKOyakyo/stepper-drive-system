@@ -32,11 +32,11 @@ s.text(TX + 153, TY + 40, "2026-12-15", 1.8, layer="NOTE")
 s.text(TX + 3, TY + 30, "图号", 2.0, layer="NOTE")
 s.text(TX + 33, TY + 30, "EL-06", 2.3, layer="NOTE")
 s.text(TX + 63, TY + 30, "版本", 2.0, layer="NOTE")
-s.text(TX + 93, TY + 30, "rev B", 2.1, layer="NOTE")
+s.text(TX + 93, TY + 30, "rev C", 2.1, layer="NOTE")
 s.text(TX + 123, TY + 30, "尺寸", 2.0, layer="NOTE")
 s.text(TX + 153, TY + 30, "A3", 2.1, layer="NOTE")
 s.text(TX + 3, TY + 19, "共 1 张   第 1 张", 2.0, layer="NOTE")
-s.text(TX + 3, TY + 8, "集成版：UNO/TMC2209 模块/LM2596 模块改为板上芯片；光源两路独立 DIM（D5/D6）", 1.4, layer="NOTE")
+s.text(TX + 3, TY + 8, "集成版 rev C：三轴 ENN 并接 D8；D7/D4/A5 预留给相机 J12（EL-07）；光源两路独立 DIM（D5/D6）", 1.4, layer="NOTE")
 
 
 # =====================================================================
@@ -241,14 +241,14 @@ LEFT = [
     (3, "GND", "0V"), (5, "GND", "0V"), (21, "GND", "0V"), (29, "RESET", "RESET"),
     (7, "XTAL1", "XTAL1"), (8, "XTAL2", "XTAL2"),
     (30, "PD0", "CH_TX"), (31, "PD1", "CH_RX"),
-    (32, "PD2", "PUL"), (1, "PD3", "DIR_R"), (2, "PD4", "D4"), (9, "PD5", "LIGHT_BG"),
+    (32, "PD2", "PUL"), (1, "PD3", "DIR_R"), (2, "PD4", "CAM2"), (9, "PD5", "LIGHT_BG"),
 ]
 RIGHT = [
-    (10, "PD6", "LIGHT_CO"), (11, "PD7", "D7"),
-    (12, "PB0", "ENA_R"), (13, "PB1", "STEP1"), (14, "PB2", "DIR1"),
-    (15, "PB3", "EN1"), (16, "PB4", "STEP2"), (17, "PB5", "DIR2"),
+    (10, "PD6", "LIGHT_CO"), (11, "PD7", "CAM1"),
+    (12, "PB0", "EN_ALL"), (13, "PB1", "STEP1"), (14, "PB2", "DIR1"),
+    (15, "PB3", "SPARE"), (16, "PB4", "STEP2"), (17, "PB5", "DIR2"),
     (23, "PC0", "SQ1"), (24, "PC1", "SQ2"), (25, "PC2", "SQ3"), (26, "PC3", "SQ4"),
-    (27, "PC4", "IDX"), (28, "PC5", "EN2"),
+    (27, "PC4", "IDX"), (28, "PC5", "CAM3"),
     (19, "ADC6", "NC"), (22, "ADC7", "NC"),
 ]
 ic_box(308, 206, 34, 74, "U1", "ATmega328P-AU", LEFT, RIGHT)
@@ -329,9 +329,9 @@ def tmc(x0, ref, step, dirn, enn, a_net, b_net, vref_top, vref_bot):
     s.text(x0 + 14, 80, "CLK→0V · PDN_UART→0V（待机降流） · SPREAD 悬空 · NC(25)→0V · EP(29)→0V · MS1=0 MS2=1 → 1/4", 0.9, layer="NOTE")
 
 
-tmc(28, "U2", "PUL", "DIR_R", "ENA_R", "M1A", "M1B", "10k", "10k")
-tmc(110, "U3", "STEP1", "DIR1", "EN1", "M2A", "M2B", "53.6k", "10k")
-tmc(192, "U4", "STEP2", "DIR2", "EN2", "M3A", "M3B", "53.6k", "10k")
+tmc(28, "U2", "PUL", "DIR_R", "EN_ALL", "M1A", "M1B", "10k", "10k")
+tmc(110, "U3", "STEP1", "DIR1", "EN_ALL", "M2A", "M2B", "53.6k", "10k")
+tmc(192, "U4", "STEP2", "DIR2", "EN_ALL", "M3A", "M3B", "53.6k", "10k")
 
 # =====================================================================
 # E PT4115 x2
@@ -409,8 +409,8 @@ notes = [
     "同网络标号即相连。TMC2209：MS1=0、MS2=1 → 1/4 细分（R_PPR=800）；Rs=0.1R。U2（57 电机）VREF=+5V/2→2.5V→约 1.9A RMS；U3/U4（28HS30）VREF=5V×10/(53.6+10)≈0.79V→约 0.6A RMS。",
     "光源：L1 2.7W→0.11A（R4=0.91R，D5→R6 1k→DIM_BG，R8 10k 下拉）；L2 11.8W→0.49A（R5=0.20R，D6→R7 1k→DIM_CO，R9 10k 下拉）；两路可独立开关/调光。J9：1=L1+ 2=L1- 3=L2+ 4=L2-。",
     "+5V 由 U5（LM2596S-5.0）提供，USB 5V 经 D4（SS14）并联；两者同时供电时板载 5V 略高。",
-    "ISP 烧录时 PB3/PB4/PB5 会翻转（EN1/STEP2/DIR2），请断开电机或先烧好 Optiboot（Arduino Uno）bootloader 后改用 USB 上传。U1 需预置 bootloader。D6 原为 B 轴 STEP，固件已把 B 轴 STEP 改到 D4。",
-    "J2 为 24V 备用输出；板载未画 LED。本图尚未做 ERC/网表校验，打板前按 EL-03 逐网核对。",
+    "ISP 烧录时 PB4/PB5 会翻转（STEP2/DIR2），请断开电机或先烧好 Optiboot（Arduino Uno）bootloader 后改用 USB 上传。U1 需预置 bootloader。",
+    "三轴 TMC2209 ENN 并接 EN_ALL（D8）；D7/D4/A5 预留给相机 3 路隔离输出（J12，见 EL-07）；原 B 轴取消。本图未做 ERC，打板前按 EL-03/EL-07 逐网核对。",
 ]
 for i, line in enumerate(notes):
     s.text(28, 31 - i * 4.0, line, 1.05, layer="NOTE")

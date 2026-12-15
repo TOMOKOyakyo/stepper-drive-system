@@ -31,15 +31,13 @@
 // ---- 轴 X：28HS30 + TMC2209（U3，X1 平移滑台）----
 #define PIN_X_STEP    9
 #define PIN_X_DIR    10
-#define PIN_X_EN     11
+#define PIN_X_EN      8        // 三轴 ENN 并接，共用 D8（EL-06 rev C）
 
 // ---- 轴 A / B：28HS30 步进（TMC2209 U4 = X2 滑台；B 轴预留，D6/D7）----
 #if MOTOR2830_BIPOLAR
   #define PIN_A_STEP   12
   #define PIN_A_DIR    13
-  #define PIN_B_STEP    4         // B 轴暂无机械（原 D6 已让给光源 CO）
-  #define PIN_B_DIR     7
-  #define PIN_SMALL_EN A5         // 两个小驱动模块的 EN 并联（低电平使能）
+  #define PIN_SMALL_EN  8         // 与 PIN_R_EN / PIN_X_EN 同一脚（三轴 ENN 并接）
 #else
   // 单极 28BYJ-48：ULN2003 的 IN1~IN4
   #define PIN_A_IN1    12
@@ -84,6 +82,14 @@
 #define LIGHT_FULL      255
 #define LIGHT_DEFAULT_BG 0      // 上电默认：背光关
 #define LIGHT_DEFAULT_CO 0      // 上电默认：同轴光关
+
+// ---- 相机快门隔离输出（3 路，J12，EL-07）----
+//   每路 = PC817 光耦无源开关：CH<->COM
+//   CH1 = D7，CH2 = D4，CH3 = A5（D4/D7 原 B 轴，B 轴已取消；A5 原 EN2，三轴 EN 并接 D8）
+#define PIN_CAM1      7
+#define PIN_CAM2      4
+#define PIN_CAM3      A5
+#define CAM_SHUTTER_MS 100UL    // SHUTTER 缺省脉宽（ms）
 
 // 开关有效电平（常开触点接 GND + INPUT_PULLUP → 触发时为 LOW）
 #define LIMIT_ACTIVE_LOW  1

@@ -26,7 +26,7 @@ s.text(TX + 153, TY + 40, "2026-12-14", 1.8, layer="NOTE")
 s.text(TX + 3, TY + 30, "图号", 2.0, layer="NOTE")
 s.text(TX + 33, TY + 30, "EL-03", 2.3, layer="NOTE")
 s.text(TX + 63, TY + 30, "版本", 2.0, layer="NOTE")
-s.text(TX + 93, TY + 30, "rev D", 2.1, layer="NOTE")
+s.text(TX + 93, TY + 30, "rev E", 2.1, layer="NOTE")
 s.text(TX + 123, TY + 30, "比例", 2.0, layer="NOTE")
 s.text(TX + 153, TY + 30, "—", 2.1, layer="NOTE")
 s.text(TX + 3, TY + 19, "共 1 张   第 1 张", 2.0, layer="NOTE")
@@ -94,24 +94,25 @@ C_cols = [26, 46, 76]
 C_rows = [
     ("D2", "PUL", "转台 U2 STEP"),
     ("D3", "DIR_R", "转台 U2 DIR"),
-    ("D8", "ENA_R", "转台 U2 EN"),
-    ("D9", "STEP1", "滑台 X1 U3 STEP"),
-    ("D10", "DIR1", "滑台 X1 U3 DIR"),
-    ("D11", "EN1", "滑台 X1 U3 EN"),
-    ("D12", "STEP2", "滑台 X2 U4 STEP"),
-    ("D13", "DIR2", "滑台 X2 U4 DIR"),
-    ("A5", "EN2", "滑台 X2 U4 EN"),
+    ("D4", "CAM2", "相机 CH2（原 B 轴 STEP）"),
+    ("D5", "LIGHT_BG", "L1 背光 U6 DIM（R6 1k，R8 10k 下拉）"),
+    ("D6", "LIGHT_CO", "L2 同轴 U7 DIM（R7 1k，R9 10k 下拉）"),
+    ("D7", "CAM1", "相机 CH1（原 B 轴 DIR）"),
+    ("D8", "EN_ALL", "三轴 TMC2209 ENN 并接"),
+    ("D9", "STEP1", "X1 U3 STEP"),
+    ("D10", "DIR1", "X1 U3 DIR"),
+    ("D11", "—", "空闲（原 EN1）"),
+    ("D12", "STEP2", "X2 U4 STEP"),
+    ("D13", "DIR2", "X2 U4 DIR"),
     ("A0", "SQ1", "X1 近端限位"),
     ("A1", "SQ2", "X1 远端限位"),
     ("A2", "SQ3", "X2 近端限位"),
     ("A3", "SQ4", "X2 远端限位"),
     ("A4", "IDX", "转台零点（R1 上拉 4.7k）"),
-    ("D4", "STEP_B", "B 轴预留（PIN_B_STEP，无机械）"),
-    ("D5", "LIGHT_BG", "L1 背光 U6 DIM（R6 1k，R8 10k 下拉）"),
-    ("D6", "LIGHT_CO", "L2 同轴光 U7 DIM（R7 1k，R9 10k 下拉）"),
+    ("A5", "CAM3", "相机 CH3（原 EN2）"),
     ("5V / GND", "—", "逻辑电源"),
 ]
-table(30, 152, C_cols, C_rows, ["引脚", "网络", "功能"], rh=4.3)
+table(30, 152, C_cols, C_rows, ["引脚", "网络", "功能"], fb=1.75, rh=3.8, hh=5.0)
 
 # ================= 表 D 光源驱动 =================
 s.text(250, 222, "表 D　光源恒流驱动（PT4115）", 3.4)
@@ -131,8 +132,8 @@ table(250, 214, D_cols, D_rows, ["位号", "说明"])
 s.text(30, 70, "说明：", 2.3)
 s.text(30, 64, "1. 线号 W1~W10 与 EL-01 一一对应；引脚定义与 EL-06 原理图一致。", 1.8)
 s.text(30, 58, "2. 位号按 GB/T 5094：-G 电源、-U 电子单元、-M 电机、-B 传感器、-J 连接器、-P 插头、-SQ 限位。", 1.8)
-s.text(30, 52, "3. 三轴 TMC2209-LA：1/4 细分 MS1=0 MS2=1；CLK→0V，PDN_UART→0V（待机降流），SPREAD 悬空。", 1.8)
-s.text(30, 46, "4. 光源 PT4115 恒流：R4=0.91Ω→0.11A，R5=0.20Ω→0.49A；D5/D6 两路独立 PWM 调光。", 1.8)
+s.text(30, 52, "3. 三轴 TMC2209-LA：ENN 并接 D8；1/4 细分 MS1=0 MS2=1；CLK→0V，PDN_UART→0V（待机降流），SPREAD 悬空。", 1.8)
+s.text(30, 46, "4. 光源 PT4115 恒流：R4=0.91Ω→0.11A，R5=0.20Ω→0.49A；D5/D6 两路独立 PWM 调光。相机快门 J12（3 路光耦）见 EL-07。", 1.8)
 
 s.to_dxf(os.path.join(OUT, "接线对照表_EL-03.dxf"))
 s.to_png(os.path.join(OUT, "接线对照表_EL-03.png"), dpi=200)

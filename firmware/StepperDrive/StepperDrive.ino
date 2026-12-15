@@ -19,10 +19,9 @@
 Axis axR('R', "deg", R_COUNTS_PER_DEG);   // 转台：单位 度
 Axis axX('X', "mm",  X_COUNTS_PER_MM);    // 滑台：单位 毫米
 Axis axA('A', "deg", S2830_CPD);          // 28HS30（X2 滑台）：单位 度
-Axis axB('B', "deg", S2830_CPD);          // 预留（B 轴）
 
-Axis *const axes[] = { &axR, &axX, &axA, &axB };
-const uint8_t NAXIS = 4;
+Axis *const axes[] = { &axR, &axX, &axA };
+const uint8_t NAXIS = 3;
 
 #if USE_RELAY_SHIELD
 const uint8_t relayPins[4] = { PIN_RELAY1, PIN_RELAY2, PIN_RELAY3, PIN_RELAY4 };
@@ -30,6 +29,18 @@ const uint8_t relayPins[4] = { PIN_RELAY1, PIN_RELAY2, PIN_RELAY3, PIN_RELAY4 };
 
 uint8_t lightBG = LIGHT_DEFAULT_BG;
 uint8_t lightCO = LIGHT_DEFAULT_CO;
+const uint8_t camPins[3] = { PIN_CAM1, PIN_CAM2, PIN_CAM3 };
+
+void camWrite(uint8_t ch, bool on) {
+  if (ch < 1 || ch > 3) return;
+  digitalWrite(camPins[ch - 1], on ? HIGH : LOW);
+}
+
+void camPulse(uint8_t ch, uint16_t ms) {
+  camWrite(ch, true);
+  delay(ms);
+  camWrite(ch, false);
+}
 
 bool     absoluteMode = true;
 String   rxLine;
@@ -50,11 +61,11 @@ bool anyBusy() {
 }
 
 void applyEnable(Axis *a, bool on) {
-  a->enable(on);
-#if MOTOR2830_BIPOLAR
-  // A、B 共用一根 EN（PIN_SMALL_EN），必须同时生效
-  if (a == &axA || a == &axB) { axA.enable(on); axB.enable(on); }
-#endif
+  (void)a;
+  // EL-06 rev C：三个 TMC2209 的 ENN 并接共用 D8，任何使能操作都会同时作用到三轴
+  axR.enable(on);
+  axX.enable(on);
+  axA.enable(on);
 }
 
 void printHelp() {
@@ -78,6 +89,9 @@ void printHelp() {
 #endif
   Serial.println(F("  LIGHT <0-255>    both lights PWM"));
   Serial.println(F("  LIGHT BG|CO <0-255>  backlight (L1) / coaxial (L2) PWM"));
+  Serial.println(F("  CAM <1-3> ON|OFF   camera isolated output level"));
+  Serial.println(F("  PULSE <1-3> [ms]   pulse camera output (default 100ms)"));
+  Serial.println(F("  SHUTTER [ms]       pulse CAM1 (camera shutter)"));
   Serial.println(F("  IO               print inputs / outputs"));
   Serial.println(F("  PARAM            print machine parameters"));
   Serial.println(F("  WAIT             block until motion done"));
@@ -97,10 +111,9 @@ void reportStatus() {
   Serial.print(F("LIM X-=")); Serial.print(axX.limitMin());
   Serial.print(F(" X+="));    Serial.print(axX.limitMax());
   Serial.print(F(" R0="));    Serial.print(axR.atHome());
-  Serial.print(F(" EN R/X/A/B=")); Serial.print(axR.enabled());
+  Serial.print(F(" EN R/X/A=")); Serial.print(axR.enabled());
   Serial.print('/'); Serial.print(axX.enabled());
-  Serial.print('/'); Serial.print(axA.enabled());
-  Serial.print('/'); Serial.println(axB.enabled());
+  Serial.print('/'); Serial.println(axA.enabled());
   Serial.print(F("MODE ")); Serial.print(absoluteMode ? F("ABS") : F("REL"));
   Serial.print(' '); Serial.println(anyBusy() ? F("BUSY") : F("IDLE"));
 }
@@ -118,6 +131,12 @@ void printIO() {
 #endif
   Serial.print(F("OUT LIGHT BG=")); Serial.print(lightBG);
   Serial.print(F(" CO=")); Serial.println(lightCO);
+  Serial.print(F("OUT CAM1/2/3= "));
+  for (uint8_t i = 0; i < 3; i++) {
+    Serial.print(digitalRead(camPins[i]));
+    if (i < 2) Serial.print('/');
+  }
+  Serial.println();
 }
 
 void printParam() {
@@ -290,6 +309,43 @@ void handleLine(String s) {
     return;
   }
 
+  // ---- 相机快门隔离输出（CH1/2/3）----
+  if (cmd == "CAM") {
+    String a = rest; a.trim();
+    if (a.length() == 0) {
+      Serial.print(F("CAM1/2/3="));
+      for (uint8_t i = 0; i < 3; i++) {
+        Serial.print(digitalRead(camPins[i]));
+        if (i < 2) Serial.print('/');
+      }
+      Serial.println();
+      return;
+    }
+    int ch = a.substring(0, 1).toInt();
+    if (ch < 1 || ch > 3) { Serial.println(F("ERR:CAM 1-3 ON|OFF")); return; }
+    bool on = (a.indexOf("ON") >= 0) || (a.indexOf("1") >= 0);
+    camWrite((uint8_t)ch, on);
+    Serial.print(F("OK CAM")); Serial.print(ch); Serial.println(on ? F(" ON") : F(" OFF"));
+    return;
+  }
+  if (cmd == "PULSE") {
+    int sp2 = rest.indexOf(' ');
+    int ch = (sp2 > 0 ? rest.substring(0, sp2) : rest).toInt();
+    int ms = (sp2 > 0) ? rest.substring(sp2 + 1).toInt() : (int)CAM_SHUTTER_MS;
+    if (ch < 1 || ch > 3) { Serial.println(F("ERR:PULSE 1-3 [ms]")); return; }
+    if (ms <= 0) ms = (int)CAM_SHUTTER_MS;
+    camPulse((uint8_t)ch, (uint16_t)ms);
+    Serial.print(F("OK PULSE ")); Serial.print(ch); Serial.print(' '); Serial.println(ms);
+    return;
+  }
+  if (cmd == "SHUTTER") {
+    int ms = (rest.length() ? rest.toInt() : 0);
+    if (ms <= 0) ms = (int)CAM_SHUTTER_MS;
+    camPulse(1, (uint16_t)ms);
+    Serial.print(F("OK SHUTTER ")); Serial.println(ms);
+    return;
+  }
+
   // ---- 两点定位：偏振片移入 / 移出 ----
   if (cmd == "POS" || cmd == "TOGGLE" || cmd == "BUMPHOME") {
     if (cmd == "BUMPHOME") {
@@ -403,6 +459,10 @@ void setup() {
   pinMode(PIN_LIGHT_CO, OUTPUT);
   analogWrite(PIN_LIGHT_BG, lightBG);
   analogWrite(PIN_LIGHT_CO, lightCO);
+  for (uint8_t i = 0; i < 3; i++) {
+    pinMode(camPins[i], OUTPUT);
+    digitalWrite(camPins[i], LOW);
+  }
 
   axR.attachStepDir(PIN_R_STEP, PIN_R_DIR, PIN_R_EN);
   axR.attachHome(PIN_R_HOME);
@@ -416,17 +476,14 @@ void setup() {
 
 #if MOTOR2830_BIPOLAR
   axA.attachStepDir(PIN_A_STEP, PIN_A_DIR, PIN_SMALL_EN);
-  axB.attachStepDir(PIN_B_STEP, PIN_B_DIR, PIN_SMALL_EN);
 #else
   axA.attach4Wire(PIN_A_IN1, PIN_A_IN2, PIN_A_IN3, PIN_A_IN4);
-  axB.attach4Wire(PIN_B_IN1, PIN_B_IN2, PIN_B_IN3, PIN_B_IN4);
 #endif
   axA.begin(S2830_MAX_SPEED, S2830_ACCEL);
-  axB.begin(S2830_MAX_SPEED, S2830_ACCEL);
 
   Serial.begin(SERIAL_BAUD);
   Serial.println();
-  Serial.println(F("READY  StepperDrive v1.0  (4 axes: R X A B)"));
+  Serial.println(F("READY  StepperDrive v1.3  (3 axes: R X A + 3x CAM)"));
   Serial.println(F("baud 115200 | send HELP"));
 #if AUTO_HOME_ON_BOOT
   Serial.println(F("AUTO-HOME on boot (X) ..."));

@@ -657,7 +657,7 @@ NOTE
 40
 2.1000
 1
-rev B
+rev C
 7
 CN
 50
@@ -729,7 +729,7 @@ NOTE
 40
 1.4000
 1
-集成版：UNO/TMC2209 模块/LM2596 模块改为板上芯片；光源两路独立 DIM（D5/D6）
+集成版 rev C：三轴 ENN 并接 D8；D7/D4/A5 预留给相机 J12（EL-07）；光源两路独立 DIM（D5/D6）
 7
 CN
 50
@@ -7009,7 +7009,7 @@ NET
 40
 1.1500
 1
-D4
+CAM2
 7
 CN
 50
@@ -7267,7 +7267,7 @@ NET
 40
 1.1500
 1
-D7
+CAM1
 7
 CN
 50
@@ -7353,7 +7353,7 @@ NET
 40
 1.1500
 1
-ENA_R
+EN_ALL
 7
 CN
 50
@@ -7611,7 +7611,7 @@ NET
 40
 1.1500
 1
-EN1
+SPARE
 7
 CN
 50
@@ -8299,7 +8299,7 @@ NET
 40
 1.1500
 1
-EN2
+CAM3
 7
 CN
 50
@@ -10339,7 +10339,7 @@ NET
 40
 1.1500
 1
-ENA_R
+EN_ALL
 7
 CN
 50
@@ -12555,7 +12555,7 @@ NET
 40
 1.1500
 1
-EN1
+EN_ALL
 7
 CN
 50
@@ -14771,7 +14771,7 @@ NET
 40
 1.1500
 1
-EN2
+EN_ALL
 7
 CN
 50
@@ -23957,7 +23957,7 @@ NOTE
 40
 1.0500
 1
-ISP 烧录时 PB3/PB4/PB5 会翻转（EN1/STEP2/DIR2），请断开电机或先烧好 Optiboot（Arduino Uno）bootloader 后改用 USB 上传。U1 需预置 bootloader。D6 原为 B 轴 STEP，固件已把 B 轴 STEP 改到 D4。
+ISP 烧录时 PB4/PB5 会翻转（STEP2/DIR2），请断开电机或先烧好 Optiboot（Arduino Uno）bootloader 后改用 USB 上传。U1 需预置 bootloader。
 7
 CN
 50
@@ -23975,7 +23975,7 @@ NOTE
 40
 1.0500
 1
-J2 为 24V 备用输出；板载未画 LED。本图尚未做 ERC/网表校验，打板前按 EL-03 逐网核对。
+三轴 TMC2209 ENN 并接 EN_ALL（D8）；D7/D4/A5 预留给相机 3 路隔离输出（J12，见 EL-07）；原 B 轴取消。本图未做 ERC，打板前按 EL-03/EL-07 逐网核对。
 7
 CN
 50
