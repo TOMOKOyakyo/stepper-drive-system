@@ -302,8 +302,8 @@ def led_channel(y, u_ref, r_ref, r_val, l_ref, l_val, d_ref, c_ref, plus_net, mi
     s.text(148, y - 13.4, f"{c_ref} 10u", 1.1, layer="NET", align="center")
 
 
-led_channel(145, "U6", "R4", "0.5R", "L3", "L3", "D2 SS34", "C3", "L1P", "L1N", "SW1")
-led_channel(107, "U7", "R5", "0.25R", "L4", "L4", "D3 SS34", "C4", "L2P", "L2N", "SW2")
+led_channel(145, "U6", "R4", "0.91R", "L3", "L3", "D2 SS34", "C3", "L1P", "L1N", "SW1")
+led_channel(107, "U7", "R5", "0.20R", "L4", "L4", "D3 SS34", "C4", "L2P", "L2N", "SW2")
 
 # R6（DIM 限流）
 res_h(148, 120)
@@ -335,7 +335,7 @@ light(112, 28, "L2", "同轴光源", "LC-CO68-W", "L2P", "L2N")
 # 说明
 # =====================================================================
 s.text(14, 61, "1. TMC2209（U2=R 转台，U3=X1，U4=X2，插在 J3/J4/J5 2x8 母座）：1/4 细分 MS1=0 MS2=1；VIO 接 +5V；PDN/CLK/DIAG/INDEX 悬空。", 1.3, layer="NOTE")
-s.text(14, 56.5, "2. 光源：U6/U7 = PT4115 恒流驱动，I=0.1V/Rs → R4=0.5Ω≈0.2A(L1)，R5=0.25Ω≈0.4A(L2)；D5→R6(1k)→DIM 调光。", 1.3, layer="NOTE")
+s.text(14, 56.5, "2. 光源：U6/U7 = PT4115 恒流驱动，I=0.1V/Rs → R4=0.91Ω≈0.11A(L1)，R5=0.20Ω≈0.49A(L2)；D5→R6(1k)→DIM 调光。", 1.3, layer="NOTE")
 s.text(14, 52, "3. +24V 经 J1→F1→D1 送 U2/U3/U4 VMOT、U5、J2、J11、U6/U7；+5V 由 U5 提供（USB 调试时不接 U5 输出）。", 1.3, layer="NOTE")
 s.text(14, 47.5, "4. 同网络标号即电气连接。J9=四芯光源插头，J11 对接 P4（GX16-6，1~4 有效）。", 1.3, layer="NOTE")
 

@@ -71,12 +71,12 @@ def wire(x1, y1, x2, y2, label="", lx=None):
 # 控制底板（中）
 # =====================================================================
 s.rect(150, 62, 120, 190, layer="SYM", width=0.6)
-s.text(210, 246, "-A1  控制底板（EL-05 rev D）", 3.0, layer="NET", align="center")
-s.text(210, 239.5, "U2/U3/U4 = TMC2209（R / X1 / X2）   U6/U7 = PT4115", 1.6, layer="NOTE", align="center")
+s.text(210, 246, "-A1  控制底板（EL-06 rev A）", 3.0, layer="NET", align="center")
+s.text(210, 239.5, "U1 ATmega328P · U2/U3/U4 TMC2209-LA · U6/U7 PT4115", 1.6, layer="NOTE", align="center")
 s.text(160, 228, "内部：", 1.6, layer="NOTE")
-s.text(160, 222, "U1 Arduino UNO R3", 1.5, layer="NOTE")
+s.text(160, 222, "U1 ATmega328P-AU + USB-C/CH340C", 1.5, layer="NOTE")
 s.text(160, 216, "U5 LM2596  +24V → +5V", 1.5, layer="NOTE")
-s.text(160, 210, "U2/U3/U4 TMC2209（插 J3/J4/J5）", 1.5, layer="NOTE")
+s.text(160, 210, "U2/U3/U4 TMC2209-LA（板上直焊）", 1.5, layer="NOTE")
 s.text(160, 204, "U6/U7 PT4115 → J9 光源", 1.5, layer="NOTE")
 
 # 左侧连接器 J1 / J2
@@ -138,7 +138,7 @@ s.text(32, 150, "说明：", 2.2)
 s.text(32, 144, "1. 线号 W1~W10 与 EL-03 接线表一一对应；粗线为线束（多芯）。", 1.8)
 s.text(32, 138, "2. 接插件引脚定义见 EL-03 表 B；UNO 引脚分配见 EL-03 表 C。", 1.8)
 s.text(32, 132, "3. 线束分配：W1~W3 电源 · W4~W6 电机 · W7 光源 · W8 限位 · W9~W10 传感器。", 1.8)
-s.text(32, 126, "4. 三轴驱动均为 TMC2209（U2/U3/U4），插在底板 J3/J4/J5 母座。", 1.8)
+s.text(32, 126, "4. 三轴驱动均为 TMC2209-LA（U2/U3/U4），直焊在底板上。", 1.8)
 s.text(32, 120, "5. 转台零点 B1 经 P4（GX16-6 六芯航空头）→ J11，芯位 1~4 有效，5/6 备用。", 1.8)
 s.text(32, 114, "6. 光源由底板 U6/U7 = PT4115 恒流驱动，经 J9 四芯输出：1=L1+ 2=L1- 3=L2+ 4=L2-。", 1.8)
 s.text(32, 108, "7. -J2 为 +24V 备用输出，本配置未接负载。", 1.8)
