@@ -32,11 +32,11 @@ s.text(TX + 153, TY + 40, "2026-12-15", 1.8, layer="NOTE")
 s.text(TX + 3, TY + 30, "图号", 2.0, layer="NOTE")
 s.text(TX + 33, TY + 30, "EL-06", 2.3, layer="NOTE")
 s.text(TX + 63, TY + 30, "版本", 2.0, layer="NOTE")
-s.text(TX + 93, TY + 30, "rev A", 2.1, layer="NOTE")
+s.text(TX + 93, TY + 30, "rev B", 2.1, layer="NOTE")
 s.text(TX + 123, TY + 30, "尺寸", 2.0, layer="NOTE")
 s.text(TX + 153, TY + 30, "A3", 2.1, layer="NOTE")
 s.text(TX + 3, TY + 19, "共 1 张   第 1 张", 2.0, layer="NOTE")
-s.text(TX + 3, TY + 8, "集成版：替代 EL-05 rev D 的 UNO/TMC2209 模块/LM2596 模块方案，固件引脚映射不变", 1.4, layer="NOTE")
+s.text(TX + 3, TY + 8, "集成版：UNO/TMC2209 模块/LM2596 模块改为板上芯片；光源两路独立 DIM（D5/D6）", 1.4, layer="NOTE")
 
 
 # =====================================================================
@@ -241,10 +241,10 @@ LEFT = [
     (3, "GND", "0V"), (5, "GND", "0V"), (21, "GND", "0V"), (29, "RESET", "RESET"),
     (7, "XTAL1", "XTAL1"), (8, "XTAL2", "XTAL2"),
     (30, "PD0", "CH_TX"), (31, "PD1", "CH_RX"),
-    (32, "PD2", "PUL"), (1, "PD3", "DIR_R"), (2, "PD4", "D4"), (9, "PD5", "LIGHT_PWM"),
+    (32, "PD2", "PUL"), (1, "PD3", "DIR_R"), (2, "PD4", "D4"), (9, "PD5", "LIGHT_BG"),
 ]
 RIGHT = [
-    (10, "PD6", "D6"), (11, "PD7", "D7"),
+    (10, "PD6", "LIGHT_CO"), (11, "PD7", "D7"),
     (12, "PB0", "ENA_R"), (13, "PB1", "STEP1"), (14, "PB2", "DIR1"),
     (15, "PB3", "EN1"), (16, "PB4", "STEP2"), (17, "PB5", "DIR2"),
     (23, "PC0", "SQ1"), (24, "PC1", "SQ2"), (25, "PC2", "SQ3"), (26, "PC3", "SQ4"),
@@ -339,14 +339,14 @@ tmc(192, "U4", "STEP2", "DIR2", "EN2", "M3A", "M3B", "53.6k", "10k")
 s.text(288, 173, "E  光源恒流驱动  PT4115 x2（R4=0.91R / R5=0.20R）", 3.0)
 
 
-def led_channel(y, ref, rref, rval, lref, dref, cref, plus_net, minus_net, sw_net):
+def led_channel(y, ref, rref, rval, lref, dref, cref, plus_net, minus_net, sw_net, dim_net):
     res_h(304, y + 11)
     lbl(296, y + 10.2, "+24V", 1.15, al="right")
     lbl(314, y + 10.2, plus_net, 1.15)
     s.text(304, y + 14.6, rref + " " + rval, 1.0, align="center")
     ic_box(334, y, 26, 18, ref, "PT4115",
            [(4, "CSN", plus_net), (5, "VIN", "+24V"), (2, "GND", "0V")],
-           [(1, "SW", sw_net), (3, "DIM", "DIM")])
+           [(1, "SW", sw_net), (3, "DIM", dim_net)])
     ind_h(388, y + 11)
     lbl(380, y + 10.2, sw_net, 1.15, al="right")
     lbl(398, y + 10.2, minus_net, 1.15)
@@ -361,12 +361,24 @@ def led_channel(y, ref, rref, rval, lref, dref, cref, plus_net, minus_net, sw_ne
     s.text(304, y - 3.6, cref + " 10u", 1.0, align="center")
 
 
-led_channel(140, "U6", "R4", "0.91R", "L3", "D2", "C3", "L1P", "L1N", "SW1")
-led_channel(108, "U7", "R5", "0.20R", "L4", "D3", "C4", "L2P", "L2N", "SW2")
+led_channel(140, "U6", "R4", "0.91R", "L3", "D2", "C3", "L1P", "L1N", "SW1", "DIM_BG")
+led_channel(108, "U7", "R5", "0.20R", "L4", "D3", "C4", "L2P", "L2N", "SW2", "DIM_CO")
 res_h(334, 92)
-lbl(326, 91.2, "LIGHT_PWM", 1.15, al="right")
-lbl(344, 91.2, "DIM", 1.15)
+lbl(326, 91.2, "LIGHT_BG", 1.15, al="right")
+lbl(344, 91.2, "DIM_BG", 1.15)
 s.text(334, 96.0, "R6 1k", 1.0, align="center")
+res_h(372, 92)
+lbl(364, 91.2, "DIM_BG", 1.15, al="right")
+lbl(382, 91.2, "0V", 1.15)
+s.text(372, 96.0, "R8 10k", 1.0, align="center")
+res_h(334, 82)
+lbl(326, 81.2, "LIGHT_CO", 1.15, al="right")
+lbl(344, 81.2, "DIM_CO", 1.15)
+s.text(334, 86.0, "R7 1k", 1.0, align="center")
+res_h(372, 82)
+lbl(364, 81.2, "DIM_CO", 1.15, al="right")
+lbl(382, 81.2, "0V", 1.15)
+s.text(372, 86.0, "R9 10k", 1.0, align="center")
 
 # =====================================================================
 # F 接插件
@@ -395,9 +407,9 @@ s.text(186, 56.0, "R1 4.7k", 1.0, align="center")
 # =====================================================================
 notes = [
     "同网络标号即相连。TMC2209：MS1=0、MS2=1 → 1/4 细分（R_PPR=800）；Rs=0.1R。U2（57 电机）VREF=+5V/2→2.5V→约 1.9A RMS；U3/U4（28HS30）VREF=5V×10/(53.6+10)≈0.79V→约 0.6A RMS。",
-    "光源：L1 LC-FL6252-W 24V/2.7W→0.11A（R4=0.91R）；L2 LC-CO68-W 24V/11.8W→0.49A（R5=0.20R）。J9：1=L1+ 2=L1- 3=L2+ 4=L2-。",
+    "光源：L1 2.7W→0.11A（R4=0.91R，D5→R6 1k→DIM_BG，R8 10k 下拉）；L2 11.8W→0.49A（R5=0.20R，D6→R7 1k→DIM_CO，R9 10k 下拉）；两路可独立开关/调光。J9：1=L1+ 2=L1- 3=L2+ 4=L2-。",
     "+5V 由 U5（LM2596S-5.0）提供，USB 5V 经 D4（SS14）并联；两者同时供电时板载 5V 略高。",
-    "ISP 烧录时 PB3/PB4/PB5 会翻转（EN1/STEP2/DIR2），请断开电机或先烧好 Optiboot（Arduino Uno）bootloader 后改用 USB 上传。U1 需预置 bootloader。",
+    "ISP 烧录时 PB3/PB4/PB5 会翻转（EN1/STEP2/DIR2），请断开电机或先烧好 Optiboot（Arduino Uno）bootloader 后改用 USB 上传。U1 需预置 bootloader。D6 原为 B 轴 STEP，固件已把 B 轴 STEP 改到 D4。",
     "J2 为 24V 备用输出；板载未画 LED。本图尚未做 ERC/网表校验，打板前按 EL-03 逐网核对。",
 ]
 for i, line in enumerate(notes):

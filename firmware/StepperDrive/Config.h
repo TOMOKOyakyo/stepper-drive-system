@@ -37,7 +37,7 @@
 #if MOTOR2830_BIPOLAR
   #define PIN_A_STEP   12
   #define PIN_A_DIR    13
-  #define PIN_B_STEP    6         // B 轴暂无机械（曾用 A0/A1，与限位冲突）
+  #define PIN_B_STEP    4         // B 轴暂无机械（原 D6 已让给光源 CO）
   #define PIN_B_DIR     7
   #define PIN_SMALL_EN A5         // 两个小驱动模块的 EN 并联（低电平使能）
 #else
@@ -61,8 +61,8 @@
 #define PIN_R_HOME    A4        // 转台零点（B1 经 R1 上拉）
 
 // ---- 继电器 1~4（DFR0144）----
-//   本项目不装继电器板：D4~D7 释放，D5 改作光源调光
-//   要用继电器板时把下面改成 1（注意与 PIN_LIGHT_PWM 冲突，需换脚）
+//   本项目不装继电器板：D5/D6 用作光源 PWM，D4 给 B 轴 STEP，D7 空
+//   要用继电器板时把下面改成 1（注意与 PIN_LIGHT_BG/CO 冲突，需换脚）
 #ifndef USE_RELAY_SHIELD
 #define USE_RELAY_SHIELD 0
 #endif
@@ -73,18 +73,22 @@
   #define PIN_RELAY4 7
 #endif
 
-// ---- 光源调光（PT4115 DIM，经 R6 1k 接 D5）----
-//   D5（PWM）→ R6 1k → U6/U7 DIM；analogWrite 0~255
-//   亮度 0~255；analogWrite(5) 用 Timer0，不影响 millis() 与 AccelStepper
-#define PIN_LIGHT_PWM   5
+// ---- 光源调光：两路独立（PT4115 DIM；DIM 加 10k 下拉保证上电关断）----
+//   L1 背光  ：D5（PWM）→ R6 1k → U6 DIM（R8 10k 下拉）
+//   L2 同轴光：D6（PWM）→ R7 1k → U7 DIM（R9 10k 下拉）
+//   亮度 0~255；D5/D6 为 Timer0 PWM（980 Hz），不影响 millis() 与 AccelStepper
+//   D6 原为 B 轴 STEP；B 轴无机械，已把 PIN_B_STEP 改到 D4
+#define PIN_LIGHT_BG    5
+#define PIN_LIGHT_CO    6
 #define LIGHT_OFF       0
 #define LIGHT_FULL      255
-#define LIGHT_DEFAULT   200     // 上电默认亮度（约 78%）
+#define LIGHT_DEFAULT_BG 0      // 上电默认：背光关
+#define LIGHT_DEFAULT_CO 0      // 上电默认：同轴光关
 
 // 开关有效电平（常开触点接 GND + INPUT_PULLUP → 触发时为 LOW）
 #define LIMIT_ACTIVE_LOW  1
 
-// 驱动器使能电平：低电平 = 使能（A4988 / DRV8825 / 多数 DM542 克隆板）
+// 驱动器使能电平：低电平 = 使能（TMC2209 模块默认）
 // 上电后如果电机可以自由转动，说明你的驱动器极性相反，把下面改成 HIGH
 #define EN_ENABLE_LEVEL   LOW
 #define EN_DISABLE_LEVEL  HIGH

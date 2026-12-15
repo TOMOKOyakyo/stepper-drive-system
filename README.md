@@ -23,9 +23,9 @@
 | 控制底板原理图 EL-05 | rev D | 2026-12-14 |
 | 系统接线图 EL-01 | rev E | 2026-12-14 |
 | 接线对照表 EL-03 | rev D | 2026-12-14 |
-| 集成控制板原理图 EL-06 | rev A | 2026-12-15 |
+| 集成控制板原理图 EL-06 | rev B | 2026-12-15 |
 | BOM | rev D | 2026-12-15 |
-| 固件 StepperDrive | v1.1 | 2026-12-14 |
+| 固件 StepperDrive | v1.2 | 2026-12-15 |
 
 ---
 
@@ -44,7 +44,8 @@
 | L3 / L4 | 47 µH | PT4115 储能电感 |
 | D2 / D3 | SS34 | 续流二极管 |
 | C3 / C4 | 10 µF / 50 V | 光源驱动输入去耦 |
-| R6 | 1 kΩ | D5 → DIM 调光串联电阻 |
+| R6 / R7 | 1 kΩ | D5→U6 DIM_BG、D6→U7 DIM_CO 串联电阻 |
+| R8 / R9 | 10 kΩ | DIM_BG / DIM_CO 下拉，保证上电默认关灯 |
 | R1 | 4.7 kΩ | 转台零点信号上拉到 5 V |
 | M1 | 57 步进（57BYGH250，2.84 A） | 转台 |
 | M2 / M3 | 28HS30（0.6 A） | X1 / X2 平移滑台 |
@@ -56,7 +57,7 @@
 
 ---
 
-## 3. 引脚分配（UNO U1）
+## 3. 引脚分配（主控 U1：ATmega328P-AU，映射同 UNO）
 
 | 引脚 | 网络 | 功能 |
 |---|---|---|
@@ -65,10 +66,11 @@
 | D12 / D13 / A5 | STEP2 / DIR2 / EN2 | U4 TMC2209（X2） |
 | A0 ~ A3 | SQ1 ~ SQ4 | X1 近/远端、X2 近/远端限位 |
 | A4 | IDX | 转台零点（J11 经 P4 六芯航空头） |
-| D5 | LIGHT_PWM | → R6 1 kΩ → U6/U7 DIM（PWM 调光） |
+| D5 | LIGHT_BG | → R6 1 kΩ → U6 DIM（L1 背光调光）；R8 10 kΩ 下拉 |
+| D6 | LIGHT_CO | → R7 1 kΩ → U7 DIM（L2 同轴光调光）；R9 10 kΩ 下拉；D4 改作 B 轴 STEP |
 | 5 V / GND | — | 逻辑电源（D0/D1 留给 USB 串口） |
 
-**TMC2209 设置**：standalone 模式，1/4 细分（MS1=0，MS2=1）；VIO 接 +5 V；PDN/UART、CLK、DIAG、INDEX 悬空。
+**TMC2209 设置**：standalone 模式，1/4 细分（MS1=0，MS2=1）；VIO 接 +5 V；CLK→0 V、PDN_UART→0 V（自动待机降流）、SPREAD 悬空；DIAG/INDEX 未用。
 
 **连接器**
 - J1：24 V 输入；J2：24 V 备用输出
@@ -125,7 +127,7 @@ arduino-cli upload -p COMx --fqbn arduino:avr:uno firmware/StepperDrive
 - 依赖库：**AccelStepper**（1.64）
 - 编译结果：Flash **18890 B (58%)**，RAM **462 B (22%)**
 - 串口 115200，命令见 [firmware/README.md](firmware/README.md)，常用：
-  `?` / `HELP` / `PARAM` / `IO` / `MOVE R 90` / `HOME R` / `HOME ALL` / `LIGHT 200` / `GOTO`…
+  `?` / `HELP` / `PARAM` / `IO` / `MOVE R 90` / `HOME R` / `HOME ALL` / `LIGHT 200` / `LIGHT BG 200` / `LIGHT CO 150`…
 
 ---
 
@@ -133,7 +135,7 @@ arduino-cli upload -p COMx --fqbn arduino:avr:uno firmware/StepperDrive
 
 1. 断电检查：24 V 与 0 V、5 V 与 24 V 之间不短路；限位、传感器接线按 EL-03。
 2. 先断 24 V，用 USB 给 UNO，打开串口 115200，`?` 应回 `POS ...`。
-3. 接上 24 V，`LIGHT 0` 起调，确认两路光源受控；`IO` 看限位/零点电平。
+3. 接上 24 V，用 `LIGHT BG 200` / `LIGHT CO 150` 分别试两路光源（`LIGHT 0` 全关）；`IO` 看限位/零点电平。
 4. 逐轴 `MOVE` 小角度/小位移，确认方向后 `HOME R` / `HOME X`。
 5. 详细验收流程见 [docs/03-调试与验收.md](docs/03-调试与验收.md)（部分步骤按新方案调整）。
 

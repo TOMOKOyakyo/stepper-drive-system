@@ -1,7 +1,7 @@
 ﻿# 固件说明 · StepperDrive v1.0
 
 > 4 轴步进控制固件，Arduino UNO R3。
-> 已用 `arduino-cli 1.5.2` + `arduino:avr@1.8.8` 实际编译通过：**Flash 18890 B (58%)，RAM 462 B (22%)**，无警告。
+> 已用 `arduino-cli 1.5.2` + `arduino:avr@1.8.8` 实际编译通过：**Flash 19592 B (60%)，RAM 468 B (22%)**，无警告。
 
 ---
 
@@ -64,7 +64,8 @@ Arduino IDE → 工具 → 管理库 → 搜索 `AccelStepper` → 安装（1.64
 | `TOGGLE` | A↔B 来回切，自动计数 | `TOGGLE` |
 | `BUMPHOME` | 撞停归零（无传感器方案） | `BUMPHOME` |
 | `RLY <1-4> ON\|OFF` | 继电器（仅 USE_RELAY_SHIELD=1 时存在） | `RLY 1 ON` |
-| `LIGHT <0-255>` | 光源 PWM 调光（PT4115 DIM，D5） | `LIGHT 200` |
+| `LIGHT <0-255>` | 两灯同时 PWM（PT4115 DIM） | `LIGHT 200` |
+| `LIGHT BG <0-255>` / `LIGHT CO <0-255>` | 背光 L1（D5）/ 同轴光 L2（D6）独立 PWM；0=关 | `LIGHT BG 200`、`LIGHT CO 120` |
 | `WAIT` | 阻塞等待运动结束（最长 60 s） | `WAIT` |
 
 **轴号**：`R` 转台 · `X` 滑台 X1 · `A` 滑台 X2（2830）· `B` 预留。
@@ -112,6 +113,7 @@ MOVE R 0
 | 使能极性反 | `EN_ENABLE_LEVEL` | 电机能自由转时，LOW↔HIGH 互换 |
 | 限位极性反 | `LIMIT_ACTIVE_LOW` | 1 = 低电平触发 |
 | 2830 是单极 | `MOTOR2830_BIPOLAR 0` | 同时拔掉继电器板 |
+| 光源默认亮度 | `LIGHT_DEFAULT_BG` / `LIGHT_DEFAULT_CO` | 0=上电关灯 |
 | X 撞停归零 | `BUMP_HOME_X 1` | 缺省 0（已装 4 限位）；无传感器时改 1，见 docs/07 |
 | 上电自动回零 | `AUTO_HOME_ON_BOOT 1` | 封装后无人值守 |
 | A/B 两点坐标 | `POS_A_MM` / `POS_B_MM` | 单位 mm |
@@ -148,10 +150,10 @@ MOVE R 0
 
 | 项 | 值 |
 |---|---|
-| 版本 | v1.1（2026-12，TMC2209 x3 / PT4115 x2） |
+| 版本 | v1.2（2026-12，TMC2209 x3 / PT4115 x2，两路光源独立） |
 | 编译环境 | arduino-cli 1.5.2 / AVR core 1.8.8 / AccelStepper 1.64 |
 | 目标板 | Arduino Uno（ATmega328P） |
-| Flash / RAM | 18 890 B (58%) / 462 B (22%) |
+| Flash / RAM | 19 592 B (60%) / 468 B (22%) |
 | 双极分支 | ✅ 编译通过 |
 | 单极分支（`-DMOTOR2830_BIPOLAR=0`） | ✅ 编译通过 |
 | 撞停归零分支（`-DBUMP_HOME_X=1`） | ✅ 编译通过 |

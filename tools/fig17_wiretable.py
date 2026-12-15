@@ -30,7 +30,7 @@ s.text(TX + 93, TY + 30, "rev D", 2.1, layer="NOTE")
 s.text(TX + 123, TY + 30, "比例", 2.0, layer="NOTE")
 s.text(TX + 153, TY + 30, "—", 2.1, layer="NOTE")
 s.text(TX + 3, TY + 19, "共 1 张   第 1 张", 2.0, layer="NOTE")
-s.text(TX + 3, TY + 8, "配合 EL-01 接线图 / EL-05 原理图", 1.6, layer="NOTE")
+s.text(TX + 3, TY + 8, "配合 EL-01 接线图 / EL-06 原理图", 1.6, layer="NOTE")
 
 
 def table(x, y_top, cols, rows, head, fh=2.3, fb=2.1, rh=4.6, hh=5.4):
@@ -89,7 +89,7 @@ B_rows = [
 table(30, 214, B_cols, B_rows, ["连接器", "引脚定义"])
 
 # ================= 表 C UNO 引脚分配 =================
-s.text(30, 160, "表 C　UNO 引脚分配（-U1）", 3.4)
+s.text(30, 160, "表 C　主控 U1（ATmega328P-AU，映射同 UNO）引脚分配", 3.4)
 C_cols = [26, 46, 76]
 C_rows = [
     ("D2", "PUL", "转台 U2 STEP"),
@@ -106,7 +106,9 @@ C_rows = [
     ("A2", "SQ3", "X2 近端限位"),
     ("A3", "SQ4", "X2 远端限位"),
     ("A4", "IDX", "转台零点（R1 上拉 4.7k）"),
-    ("D5", "LIGHT_PWM", "U6/U7 DIM（经 R6 1k）"),
+    ("D4", "STEP_B", "B 轴预留（PIN_B_STEP，无机械）"),
+    ("D5", "LIGHT_BG", "L1 背光 U6 DIM（R6 1k，R8 10k 下拉）"),
+    ("D6", "LIGHT_CO", "L2 同轴光 U7 DIM（R7 1k，R9 10k 下拉）"),
     ("5V / GND", "—", "逻辑电源"),
 ]
 table(30, 152, C_cols, C_rows, ["引脚", "网络", "功能"], rh=4.3)
@@ -119,17 +121,18 @@ D_rows = [
     ("U7/L2", "同轴光源 LC-CO68-W 11.8W，R5 0.20Ω → 约 0.49A"),
     ("L3/L4", "47uH 绕线电感，接 SW 与光源 −"),
     ("D2/D3", "SS34 续流二极管（SW 到 +24V）"),
-    ("R6", "1k，D5 → U6/U7 DIM 调光"),
+    ("R6/R7", "1k，D5→U6 DIM_BG，D6→U7 DIM_CO"),
+    ("R8/R9", "10k 下拉，上电默认关断"),
     ("C3/C4", "10uF/50V，输入去耦"),
 ]
 table(250, 214, D_cols, D_rows, ["位号", "说明"])
 
 # ================= 说明 =================
 s.text(30, 70, "说明：", 2.3)
-s.text(30, 64, "1. 线号 W1~W10 与 EL-01 一一对应；引脚定义与 EL-05 原理图一致。", 1.8)
+s.text(30, 64, "1. 线号 W1~W10 与 EL-01 一一对应；引脚定义与 EL-06 原理图一致。", 1.8)
 s.text(30, 58, "2. 位号按 GB/T 5094：-G 电源、-U 电子单元、-M 电机、-B 传感器、-J 连接器、-P 插头、-SQ 限位。", 1.8)
 s.text(30, 52, "3. 三轴 TMC2209-LA：1/4 细分 MS1=0 MS2=1；CLK→0V，PDN_UART→0V（待机降流），SPREAD 悬空。", 1.8)
-s.text(30, 46, "4. 光源由 PT4115 恒流驱动，I = 0.1V / Rs：R4=0.91Ω→0.11A，R5=0.20Ω→0.49A；D5 PWM 调光。", 1.8)
+s.text(30, 46, "4. 光源 PT4115 恒流：R4=0.91Ω→0.11A，R5=0.20Ω→0.49A；D5/D6 两路独立 PWM 调光。", 1.8)
 
 s.to_dxf(os.path.join(OUT, "接线对照表_EL-03.dxf"))
 s.to_png(os.path.join(OUT, "接线对照表_EL-03.png"), dpi=200)

@@ -28,7 +28,8 @@ const uint8_t NAXIS = 4;
 const uint8_t relayPins[4] = { PIN_RELAY1, PIN_RELAY2, PIN_RELAY3, PIN_RELAY4 };
 #endif
 
-uint8_t lightLevel = LIGHT_DEFAULT;
+uint8_t lightBG = LIGHT_DEFAULT_BG;
+uint8_t lightCO = LIGHT_DEFAULT_CO;
 
 bool     absoluteMode = true;
 String   rxLine;
@@ -75,7 +76,8 @@ void printHelp() {
 #if USE_RELAY_SHIELD
   Serial.println(F("  RLY <1-4> <ON|OFF>"));
 #endif
-  Serial.println(F("  LIGHT <0-255>    light source PWM"));
+  Serial.println(F("  LIGHT <0-255>    both lights PWM"));
+  Serial.println(F("  LIGHT BG|CO <0-255>  backlight (L1) / coaxial (L2) PWM"));
   Serial.println(F("  IO               print inputs / outputs"));
   Serial.println(F("  PARAM            print machine parameters"));
   Serial.println(F("  WAIT             block until motion done"));
@@ -114,7 +116,8 @@ void printIO() {
   for (uint8_t i = 0; i < 4; i++) Serial.print(digitalRead(relayPins[i]));
   Serial.println();
 #endif
-  Serial.print(F("OUT LIGHT= ")); Serial.println(lightLevel);
+  Serial.print(F("OUT LIGHT BG=")); Serial.print(lightBG);
+  Serial.print(F(" CO=")); Serial.println(lightCO);
 }
 
 void printParam() {
@@ -252,15 +255,38 @@ void handleLine(String s) {
   }
 #endif
 
-  // ---- 光源亮度 ----
+  // ---- 光源：背光 BG（L1）/ 同轴光 CO（L2），两路独立 ----
   if (cmd == "LIGHT") {
-    int v = rest.toInt();
-    if (rest.length() == 0) { Serial.print(F("LIGHT ")); Serial.println(lightLevel); return; }
+    String a = rest; a.trim();
+    if (a.length() == 0) {
+      Serial.print(F("LIGHT BG=")); Serial.print(lightBG);
+      Serial.print(F(" CO=")); Serial.println(lightCO);
+      return;
+    }
+    String ch = "";
+    String vs = a;
+    int sp = a.indexOf(' ');
+    if (sp > 0) { ch = a.substring(0, sp); ch.toUpperCase(); vs = a.substring(sp + 1); }
+    vs.trim();
+    if (vs.length() == 0) { Serial.println(F("ERR:LIGHT")); return; }
+    int v = vs.toInt();
     if (v < 0) v = 0;
     if (v > 255) v = 255;
-    lightLevel = (uint8_t)v;
-    analogWrite(PIN_LIGHT_PWM, lightLevel);
-    Serial.print(F("OK LIGHT ")); Serial.println(lightLevel);
+    if (ch == "BG") {
+      lightBG = (uint8_t)v; analogWrite(PIN_LIGHT_BG, lightBG);
+      Serial.print(F("OK LIGHT BG ")); Serial.println(lightBG); return;
+    }
+    if (ch == "CO") {
+      lightCO = (uint8_t)v; analogWrite(PIN_LIGHT_CO, lightCO);
+      Serial.print(F("OK LIGHT CO ")); Serial.println(lightCO); return;
+    }
+    if (ch.length() == 0) {
+      lightBG = lightCO = (uint8_t)v;
+      analogWrite(PIN_LIGHT_BG, lightBG);
+      analogWrite(PIN_LIGHT_CO, lightCO);
+      Serial.print(F("OK LIGHT ")); Serial.println(v); return;
+    }
+    Serial.println(F("ERR:LIGHT (BG|CO)"));
     return;
   }
 
@@ -373,8 +399,10 @@ void setup() {
     pinMode(relayPins[i], OUTPUT);
   }
 #endif
-  pinMode(PIN_LIGHT_PWM, OUTPUT);
-  analogWrite(PIN_LIGHT_PWM, lightLevel);
+  pinMode(PIN_LIGHT_BG, OUTPUT);
+  pinMode(PIN_LIGHT_CO, OUTPUT);
+  analogWrite(PIN_LIGHT_BG, lightBG);
+  analogWrite(PIN_LIGHT_CO, lightCO);
 
   axR.attachStepDir(PIN_R_STEP, PIN_R_DIR, PIN_R_EN);
   axR.attachHome(PIN_R_HOME);
