@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""fig17_wiretable.py —— EL-03 接线表 rev C（TMC2209 x3 + PT4115 x2）"""
+"""fig17_wiretable.py —— EL-03 接线表 rev F（集成版 EL-06 rev C + 相机 J12）"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cadscene import Scene
@@ -22,11 +22,11 @@ s.text(TX + 33, TY + 40, "制图", 2.0, layer="NOTE")
 s.text(TX + 63, TY + 40, "审核", 2.0, layer="NOTE")
 s.text(TX + 93, TY + 40, "批准", 2.0, layer="NOTE")
 s.text(TX + 123, TY + 40, "日期", 2.0, layer="NOTE")
-s.text(TX + 153, TY + 40, "2026-12-14", 1.8, layer="NOTE")
+s.text(TX + 153, TY + 40, "2026-12-27", 1.8, layer="NOTE")
 s.text(TX + 3, TY + 30, "图号", 2.0, layer="NOTE")
 s.text(TX + 33, TY + 30, "EL-03", 2.3, layer="NOTE")
 s.text(TX + 63, TY + 30, "版本", 2.0, layer="NOTE")
-s.text(TX + 93, TY + 30, "rev E", 2.1, layer="NOTE")
+s.text(TX + 93, TY + 30, "rev F", 2.1, layer="NOTE")
 s.text(TX + 123, TY + 30, "比例", 2.0, layer="NOTE")
 s.text(TX + 153, TY + 30, "—", 2.1, layer="NOTE")
 s.text(TX + 3, TY + 19, "共 1 张   第 1 张", 2.0, layer="NOTE")
@@ -69,6 +69,7 @@ A_rows = [
     ("W8", "-J10-1..6", "-SQ1~-SQ4", "6×0.3", "4 个限位"),
     ("W9", "-J11-1..4", "-P4", "6×0.3 屏蔽", "转台传感器（GX16-6，4 芯用）"),
     ("W10", "-P4-1..3", "-B1 棕/蓝/黑", "3×0.3", "24V / 0V / OUT"),
+    ("W11", "-J12-1..4", "-CAM", "4×0.3 屏蔽", "相机快门：1=CH1 2=CH2 3=CH3 4=COM"),
 ]
 table(30, 282, A_cols, A_rows, ["线号", "起点", "终点", "规格", "说明"])
 
@@ -77,7 +78,7 @@ s.text(30, 222, "表 B　连接器引脚定义（板上端子）", 3.4)
 B_cols = [22, 182]
 B_rows = [
     ("-J1", "1=+24V  2=0V"),
-    ("-J2", "1=+24V  2=0V（到 U5 LM2596 / 备用）"),
+    ("-J2", "1=+24V  2=0V（备用）"),
     ("-J6", "1=1A 2=1B 3=2A 4=2B（M1 转台 57 电机）"),
     ("-J7", "1=1A 2=1B 3=2A 4=2B（M2 28HS30）"),
     ("-J8", "1=1A 2=1B 3=2A 4=2B（M3 28HS30）"),
@@ -85,8 +86,9 @@ B_rows = [
     ("-J10", "1=+5V 2=0V 3=SQ1 4=SQ2 5=SQ3 6=SQ4"),
     ("-J11", "1=+24V 2=0V 3=OUT 4=PE 5/6=NC（GX16-6 对接）"),
     ("-P4", "1=+24V 2=0V 3=OUT 4=PE 5/6=备用（航空六芯）"),
+    ("-J12", "1=CH1 2=CH2 3=CH3 4=COM（相机快门，3 路 PC817 隔离）"),
 ]
-table(30, 214, B_cols, B_rows, ["连接器", "引脚定义"])
+table(30, 214, B_cols, B_rows, ["连接器", "引脚定义"], rh=4.2, fb=2.0)
 
 # ================= 表 C UNO 引脚分配 =================
 s.text(30, 160, "表 C　主控 U1（ATmega328P-AU，映射同 UNO）引脚分配", 3.4)
@@ -130,10 +132,11 @@ table(250, 214, D_cols, D_rows, ["位号", "说明"])
 
 # ================= 说明 =================
 s.text(30, 70, "说明：", 2.3)
-s.text(30, 64, "1. 线号 W1~W10 与 EL-01 一一对应；引脚定义与 EL-06 原理图一致。", 1.8)
+s.text(30, 64, "1. 线号 W1~W11 与 EL-01 一一对应；引脚定义与 EL-06 rev C / EL-07 原理图一致。", 1.8)
 s.text(30, 58, "2. 位号按 GB/T 5094：-G 电源、-U 电子单元、-M 电机、-B 传感器、-J 连接器、-P 插头、-SQ 限位。", 1.8)
 s.text(30, 52, "3. 三轴 TMC2209-LA：ENN 并接 D8；1/4 细分 MS1=0 MS2=1；CLK→0V，PDN_UART→0V（待机降流），SPREAD 悬空。", 1.8)
 s.text(30, 46, "4. 光源 PT4115 恒流：R4=0.91Ω→0.11A，R5=0.20Ω→0.49A；D5/D6 两路独立 PWM 调光。相机快门 J12（3 路光耦）见 EL-07。", 1.8)
+s.text(30, 40, "5. 相机 J12：CH1=D7、CH2=D4、CH3=A5（与 COM 构成无源开关）；W11 为 J12→相机快门线（4 芯屏蔽）。", 1.8)
 
 s.to_dxf(os.path.join(OUT, "接线对照表_EL-03.dxf"))
 s.to_png(os.path.join(OUT, "接线对照表_EL-03.png"), dpi=200)

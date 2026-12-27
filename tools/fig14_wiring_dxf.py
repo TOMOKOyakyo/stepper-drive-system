@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""fig14_wiring_dxf.py —— EL-01 系统接线图 rev E（A3）
-   分区：左电源线束 / 中控制底板 / 右负载线束（电机·光源·限位·传感器）
-   走线：全部水平或垂直，线号 W1~W10 与 EL-03 一致
+"""fig14_wiring_dxf.py —— EL-01 系统接线图 rev G（A3）
+   分区：左电源线束+相机 / 中控制底板（EL-06 rev C） / 右负载线束
+   走线：全部水平或垂直，线号 W1~W11 与 EL-03 一致
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,11 +25,11 @@ s.text(TX + 33, TY + 40, "制图", 2.0, layer="NOTE")
 s.text(TX + 63, TY + 40, "审核", 2.0, layer="NOTE")
 s.text(TX + 93, TY + 40, "批准", 2.0, layer="NOTE")
 s.text(TX + 123, TY + 40, "日期", 2.0, layer="NOTE")
-s.text(TX + 153, TY + 40, "2026-12-14", 1.8, layer="NOTE")
+s.text(TX + 153, TY + 40, "2026-12-27", 1.8, layer="NOTE")
 s.text(TX + 3, TY + 30, "图号", 2.0, layer="NOTE")
 s.text(TX + 33, TY + 30, "EL-01", 2.3, layer="NOTE")
 s.text(TX + 63, TY + 30, "版本", 2.0, layer="NOTE")
-s.text(TX + 93, TY + 30, "rev F", 2.1, layer="NOTE")
+s.text(TX + 93, TY + 30, "rev G", 2.1, layer="NOTE")
 s.text(TX + 123, TY + 30, "比例", 2.0, layer="NOTE")
 s.text(TX + 153, TY + 30, "1:1", 2.1, layer="NOTE")
 s.text(TX + 3, TY + 19, "共 1 张   第 1 张", 2.0, layer="NOTE")
@@ -71,18 +71,21 @@ def wire(x1, y1, x2, y2, label="", lx=None):
 # 控制底板（中）
 # =====================================================================
 s.rect(150, 62, 120, 190, layer="SYM", width=0.6)
-s.text(210, 246, "-A1  控制底板（EL-06 rev A）", 3.0, layer="NET", align="center")
+s.text(210, 246, "-A1  控制底板（EL-06 rev C）", 3.0, layer="NET", align="center")
 s.text(210, 239.5, "U1 ATmega328P · U2/U3/U4 TMC2209-LA · U6/U7 PT4115", 1.6, layer="NOTE", align="center")
 s.text(160, 228, "内部：", 1.6, layer="NOTE")
 s.text(160, 222, "U1 ATmega328P-AU + USB-C/CH340C", 1.5, layer="NOTE")
 s.text(160, 216, "U5 LM2596  +24V → +5V", 1.5, layer="NOTE")
 s.text(160, 210, "U2/U3/U4 TMC2209-LA（板上直焊）", 1.5, layer="NOTE")
 s.text(160, 204, "U6/U7 PT4115 → J9 光源", 1.5, layer="NOTE")
+s.text(160, 198, "U9~U11 PC817 → J12 相机快门", 1.5, layer="NOTE")
 
 # 左侧连接器 J1 / J2
 conn(132, 212, 18, 28, "-J1", [("1", "+24V"), ("2", "0V")])
 conn(132, 176, 18, 24, "-J2", [("1", "+24V"), ("2", "0V")])
 s.text(128, 186, "备用", 1.5, layer="NOTE", align="right")
+conn(132, 70, 18, 26, "-J12", [("1", "CH1"), ("2", "CH2"), ("3", "CH3"), ("4", "COM")])
+
 
 # 右侧连接器 J6~J11
 conn(270, 222, 18, 22, "-J6", [("1", "1A"), ("2", "1B"), ("3", "2A"), ("4", "2B")] , refloc="left")
@@ -98,6 +101,9 @@ conn(270, 64, 18, 26, "-J11", [("1", "+24V"), ("2", "0V"), ("3", "OUT"), ("4", "
 # 左：开关电源
 # =====================================================================
 dev(36, 206, 78, 42, "-G1", "开关电源 24V/5A")
+dev(36, 68, 78, 30, "-CAM", "相机快门", "J12：3 路光耦隔离")
+s.line(114, 83, 132, 83, layer="WIRE", width=0.9)
+s.text(123, 85.4, "W11 4×0.3 屏蔽", 1.7, layer="NOTE", align="center")
 s.text(112, 230.0, "+V", 1.6, layer="TEXT", align="right")
 s.text(112, 220.6, "-V", 1.6, layer="TEXT", align="right")
 s.text(112, 212.4, "PE", 1.6, layer="TEXT", align="right")
@@ -135,14 +141,14 @@ wire(354, 77, 370, 77, "W10 3×0.3")
 # 说明
 # =====================================================================
 s.text(32, 150, "说明：", 2.2)
-s.text(32, 144, "1. 线号 W1~W10 与 EL-03 接线表一一对应；粗线为线束（多芯）。", 1.8)
+s.text(32, 144, "1. 线号 W1~W11 与 EL-03 接线表一一对应；粗线为线束（多芯）。", 1.8)
 s.text(32, 138, "2. 接插件引脚定义见 EL-03 表 B；UNO 引脚分配见 EL-03 表 C。", 1.8)
-s.text(32, 132, "3. 线束分配：W1~W3 电源 · W4~W6 电机 · W7 光源 · W8 限位 · W9~W10 传感器。", 1.8)
+s.text(32, 132, "3. 线束分配：W1~W3 电源 · W4~W6 电机 · W7 光源 · W8 限位 · W9~W10 传感器 · W11 相机。", 1.8)
 s.text(32, 126, "4. 三轴驱动均为 TMC2209-LA（U2/U3/U4），直焊在底板上。", 1.8)
 s.text(32, 120, "5. 转台零点 B1 经 P4（GX16-6 六芯航空头）→ J11，芯位 1~4 有效，5/6 备用。", 1.8)
 s.text(32, 114, "6. 光源由底板 U6/U7 = PT4115 恒流驱动，经 J9 四芯输出：1=L1+ 2=L1- 3=L2+ 4=L2-。", 1.8)
 s.text(32, 108, "7. -J2 为 +24V 备用输出，本配置未接负载。", 1.8)
-s.text(32, 102, "8. 相机快门由 J12（三路光耦隔离，CH1/2/3 + COM）引出，见 EL-07。", 1.8)
+s.text(32, 102, "8. 相机快门由 J12（三路光耦隔离 CH1/CH2/CH3+COM）→ W11 接 -CAM，详见 EL-07。", 1.8)
 
 s.to_dxf(os.path.join(OUT, "接线图_EL-01.dxf"))
 s.to_png(os.path.join(OUT, "接线图_EL-01.png"), dpi=200)
