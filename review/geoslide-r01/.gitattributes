@@ -1,0 +1,11 @@
+# Keep native EDA sources byte-for-byte on Windows and Linux.
+*.eprj3 -text
+*.ecfg -text
+*.esch2 binary
+*.epcb2 binary
+*.epan2 binary
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.csv -text
+*.json text eol=lf

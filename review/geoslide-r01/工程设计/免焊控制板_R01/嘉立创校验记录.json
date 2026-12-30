@@ -1,0 +1,400 @@
+{
+  "project": "GeoSlide-EL06B-R01",
+  "editor": "JLCEDA Pro 4.1.128",
+  "stage": "原理图与布局评审稿，未布线，禁止投产",
+  "sourceValidation": [
+    {
+      "name": "Panel1.epan2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 0,
+        "byCode": {
+          "COMPANION_MISSING": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "PCB1.epcb2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "01-主控与烧录.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "02-USB与相机.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "03-USB外围.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "04-转盘.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "05-检偏片.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "06-挡光板.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "07-灯光.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "08-限位与急停.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    },
+    {
+      "name": "09-直流供电.esch2",
+      "call": true,
+      "ok": true,
+      "sum": {
+        "error": 0,
+        "warning": 1,
+        "info": 1,
+        "byCode": {
+          "COMPANION_MISSING": 1,
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "problems": null
+    }
+  ],
+  "reopened": {
+    "schematic": {
+      "netCount": 154,
+      "pinMismatches": [],
+      "warningGroups": {
+        "SHOWDANDLING": 4,
+        "ATTRMATCHCODE": 2
+      },
+      "components": 233,
+      "excludedFromBom": [
+        "C156",
+        "C163",
+        "J15",
+        "J2"
+      ],
+      "supplierCodeMismatches": []
+    },
+    "pcb": {
+      "components": 233,
+      "signals": [
+        1,
+        2,
+        15,
+        16
+      ],
+      "stack": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "checks": {
+        "No Connection": 763
+      },
+      "pins": 774,
+      "named": 732,
+      "nets": 154,
+      "errors": [],
+      "TP": 26,
+      "TPerr": [],
+      "vias": 27,
+      "marked": 96,
+      "dnp": [
+        "C156",
+        "C163",
+        "J2",
+        "J15"
+      ],
+      "physical": {
+        "layers": [
+          {
+            "layerId": 3,
+            "layerName": "Top Silkscreen Layer",
+            "layerType": "TOP_SILK",
+            "kind": "other",
+            "material": null,
+            "thickness": 0,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 1
+          },
+          {
+            "layerId": 7,
+            "layerName": "Top Paste Mask Layer",
+            "layerType": "TOP_PASTE_MASK",
+            "kind": "other",
+            "material": null,
+            "thickness": 0,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 2
+          },
+          {
+            "layerId": 5,
+            "layerName": "Top Solder Mask Layer",
+            "layerType": "TOP_SOLDER_MASK",
+            "kind": "other",
+            "material": "",
+            "thickness": 0.394,
+            "permittivity": 3.3,
+            "lossTangent": 0.02,
+            "isKeepIsland": true,
+            "zIndex": 3
+          },
+          {
+            "layerId": 1,
+            "layerName": "Top Layer",
+            "layerType": "TOP",
+            "kind": "copper",
+            "material": null,
+            "thickness": 1.379,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 1000
+          },
+          {
+            "layerId": 361,
+            "layerName": "Dielectric1",
+            "layerType": "SUBSTRATE",
+            "kind": "dielectric",
+            "material": "FR4",
+            "thickness": 7.874,
+            "permittivity": 4.5,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 1001
+          },
+          {
+            "layerId": 15,
+            "layerName": "Inner1",
+            "layerType": "SIGNAL",
+            "kind": "copper",
+            "material": null,
+            "thickness": 0.7087,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 2000
+          },
+          {
+            "layerId": 362,
+            "layerName": "Dielectric2",
+            "layerType": "SUBSTRATE",
+            "kind": "dielectric",
+            "material": "FR4",
+            "thickness": 42.2835,
+            "permittivity": 4.5,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 2001
+          },
+          {
+            "layerId": 16,
+            "layerName": "Inner2",
+            "layerType": "SIGNAL",
+            "kind": "copper",
+            "material": null,
+            "thickness": 0.7087,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 3000
+          },
+          {
+            "layerId": 363,
+            "layerName": "Dielectric3",
+            "layerType": "SUBSTRATE",
+            "kind": "dielectric",
+            "material": "FR4",
+            "thickness": 7.874,
+            "permittivity": 4.5,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 3001
+          },
+          {
+            "layerId": 2,
+            "layerName": "Bottom Layer",
+            "layerType": "BOTTOM",
+            "kind": "copper",
+            "material": null,
+            "thickness": 1.3779999999999997,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 9000
+          },
+          {
+            "layerId": 6,
+            "layerName": "Bottom Solder Mask Layer",
+            "layerType": "BOT_SOLDER_MASK",
+            "kind": "other",
+            "material": "",
+            "thickness": 0.394,
+            "permittivity": 3.3,
+            "lossTangent": 0.02,
+            "isKeepIsland": true,
+            "zIndex": 10000
+          },
+          {
+            "layerId": 8,
+            "layerName": "Bottom Paste Mask Layer",
+            "layerType": "BOT_PASTE_MASK",
+            "kind": "other",
+            "material": null,
+            "thickness": 0,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 10001
+          },
+          {
+            "layerId": 4,
+            "layerName": "Bottom Silkscreen Layer",
+            "layerType": "BOT_SILK",
+            "kind": "other",
+            "material": null,
+            "thickness": 0,
+            "permittivity": 0,
+            "lossTangent": 0,
+            "isKeepIsland": true,
+            "zIndex": 10002
+          }
+        ],
+        "totalThickness": 62.9939,
+        "unit": "mil"
+      },
+      "ruleSample": {
+        "No Connection": {
+          "ruleName": "Common",
+          "errorType": "No Connection",
+          "layerIds": [
+            1
+          ],
+          "position": {
+            "x": 5059.054999999999,
+            "y": -3454.762999999999
+          },
+          "obj1": "fbba79b342233d8ee82",
+          "obj1Type": "SMD Pad",
+          "explanation": "Common",
+          "globalIndex": "err0"
+        }
+      }
+    }
+  },
+  "physicalTest": "未进行"
+}

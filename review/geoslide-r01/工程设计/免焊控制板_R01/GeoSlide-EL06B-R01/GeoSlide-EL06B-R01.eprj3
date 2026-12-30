@@ -1,0 +1,168 @@
+{
+  "name": "GeoSlide-EL06B-R01",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-28 16:42:15",
+  "updated_at": "2026-12-28 16:42:15",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "免焊装配 · 8位薄片拍摄控制板 · 工程评审 禁止投板",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "2ccf337241c5ca07",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "3b635aa7dfcca1f9": {
+        "uuid": "3b635aa7dfcca1f9",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "cb93e1f18438874c": {
+        "uuid": "cb93e1f18438874c",
+        "name": "Schematic1",
+        "board": "3b635aa7dfcca1f9",
+        "source": "",
+        "version": "1798469651715",
+        "updateTime": 1798469651715
+      }
+    },
+    "sheets": {
+      "d5da6680c96303a1": {
+        "uuid": "d5da6680c96303a1",
+        "title": "01-主控与烧录",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798468356748",
+        "updateTime": 1798468356748
+      },
+      "82857f7fd346267b": {
+        "uuid": "82857f7fd346267b",
+        "title": "02-USB与相机",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798468523593",
+        "updateTime": 1798468523593
+      },
+      "8f1017461ff71412": {
+        "uuid": "8f1017461ff71412",
+        "title": "03-USB外围",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798468523603",
+        "updateTime": 1798468523603
+      },
+      "a53a9603ab197d77": {
+        "uuid": "a53a9603ab197d77",
+        "title": "04-转盘",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798468523612",
+        "updateTime": 1798468523612
+      },
+      "f63cd6c39df16712": {
+        "uuid": "f63cd6c39df16712",
+        "title": "05-检偏片",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798468523617",
+        "updateTime": 1798468523617
+      },
+      "660e0b3bb34c1b5e": {
+        "uuid": "660e0b3bb34c1b5e",
+        "title": "06-挡光板",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798468523625",
+        "updateTime": 1798468523625
+      },
+      "d0c4ededa7bdb82d": {
+        "uuid": "d0c4ededa7bdb82d",
+        "title": "07-灯光",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798469647616",
+        "updateTime": 1798469647616
+      },
+      "2424e86eceb61185": {
+        "uuid": "2424e86eceb61185",
+        "title": "08-限位与急停",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798469649660",
+        "updateTime": 1798469649660
+      },
+      "b140efe9aabd8951": {
+        "uuid": "b140efe9aabd8951",
+        "title": "09-直流供电",
+        "schematic_uuid": "cb93e1f18438874c",
+        "zIndex": 9,
+        "source": "",
+        "version": "1798469651715",
+        "updateTime": 1798469651715
+      }
+    },
+    "pcbs": {
+      "b1702c44b758431e": {
+        "uuid": "b1702c44b758431e",
+        "title": "PCB1",
+        "board": "3b635aa7dfcca1f9",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798469915714",
+        "updateTime": 1798469915714
+      }
+    },
+    "panels": {
+      "7d8b6c3f29a32c16": {
+        "uuid": "7d8b6c3f29a32c16",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "2ccf337241c5ca07",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
